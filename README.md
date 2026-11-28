@@ -1,6 +1,7 @@
 # IMDb Sentiment Classification - Phase 1
 
 This university course project classifies IMDb movie reviews as positive or negative. Phase 1 establishes a reproducible **word-level TF-IDF unigram + logistic regression** baseline, with exploratory visualizations and one final evaluation on the official test set. The 50,000-review unsupervised split is reserved for later work.
+Later work extends this baseline on a separate branch (`Transformer`) with pre-trained Transformer fine-tuning on IMDb, evaluation on the 77-class BANKING77 intent dataset, and a layer-freezing Pareto study comparing trainable parameter counts against test accuracy.
 
 The academic report is [ADAML_IMDB_Phase_1.pdf](ADAML_IMDB_Phase_1.pdf). Saved figures and machine-readable results are in [`output/`](output/).
 
