@@ -24,6 +24,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 On Windows PowerShell, use py -3 -m venv .venv and .venv\Scripts\Activate.ps1 for the first two commands.When running on Google Colab, select a GPU runtime (Runtime -> Change runtime type -> T4 GPU) and ensure torch, transformers, datasets, scikit-learn, matplotlib, pyarrow, and accelerate are installed.
+
 ## Reproduce the workflow
 
 Run commands from the repository root (`python -m src.<module>`). Each script loads its dataset and prepares splits independently.
@@ -31,7 +32,7 @@ Run commands from the repository root (`python -m src.<module>`). Each script lo
 | Step | Command | Expected output |
 | --- | --- | --- |
 | 1. IMDb Transformer vs. baseline | `python -m src.train_imdb_transformer` | `output/week5_imdb_transformer_comparison.json`, `output/week5_imdb_epoch_history.csv`, `output/transformer_training_curves.png`, `output/transformer_test_evaluation.png`, `output/transformer_vs_baseline_gains.csv`, and `output/transformer_best_ckpt/`. |
-| 2. BANKING77 experiment | `python -m src.run_banking77_experiment` | BANKING77 EDA figures, baseline and Transformer evaluation summaries/tables, and comparison charts in `output/`. |
+| 2. BANKING77 experiment | `python -m src.run_banking77_experiment` | `output/week5_banking77_results.json`, `output/banking77_per_class_f1.csv`, `output/banking77_eda_lengths.png`, `output/banking77_eda_class_balance.png`, `output/banking77_eda_svd.png`, `output/banking77_model_comparison.png`, `output/banking77_transformer_cm.png`, `output/banking77_transformer_ckpt/` (checkpoint directory). |
 | 3. Layer-freezing Pareto study | `python -m src.study_layer_finetuning` | `output/week5_layer_finetuning.json`, `output/week5_layer_finetuning_results.csv`, and `output/week5_layer_pareto_frontier.png`. |
 
 ## IMDb Transformer results
