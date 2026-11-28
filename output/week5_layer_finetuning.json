@@ -1,0 +1,77 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "device": "cuda",
+  "seed": 42,
+  "max_length": 256,
+  "batch_size": 64,
+  "epochs_per_config": 2,
+  "learning_rate": 3e-05,
+  "results": [
+    {
+      "config": "head_only",
+      "num_trained_weights": 592130,
+      "total_weights": 66955010,
+      "trainable_fraction": 0.008844,
+      "best_epoch": 2,
+      "train_seconds": 86.47,
+      "val_accuracy": 0.8038,
+      "val_f1": 0.8027,
+      "val_log_loss": 0.4923,
+      "test_accuracy": 0.8059,
+      "test_f1": 0.804,
+      "test_log_loss": 0.4943,
+      "is_pareto_optimal": true
+    },
+    {
+      "config": "top_1_block",
+      "num_trained_weights": 7680002,
+      "total_weights": 66955010,
+      "trainable_fraction": 0.114704,
+      "best_epoch": 2,
+      "train_seconds": 113.45,
+      "val_accuracy": 0.8934,
+      "val_f1": 0.8945,
+      "val_log_loss": 0.2654,
+      "test_accuracy": 0.8896,
+      "test_f1": 0.8909,
+      "test_log_loss": 0.2641,
+      "is_pareto_optimal": true
+    },
+    {
+      "config": "top_2_blocks",
+      "num_trained_weights": 14767874,
+      "total_weights": 66955010,
+      "trainable_fraction": 0.220564,
+      "best_epoch": 2,
+      "train_seconds": 138.37,
+      "val_accuracy": 0.9084,
+      "val_f1": 0.9092,
+      "val_log_loss": 0.2361,
+      "test_accuracy": 0.9014,
+      "test_f1": 0.9023,
+      "test_log_loss": 0.239,
+      "is_pareto_optimal": true
+    },
+    {
+      "config": "full_network",
+      "num_trained_weights": 66955010,
+      "total_weights": 66955010,
+      "trainable_fraction": 1.0,
+      "best_epoch": 2,
+      "train_seconds": 245.95,
+      "val_accuracy": 0.9128,
+      "val_f1": 0.9128,
+      "val_log_loss": 0.222,
+      "test_accuracy": 0.9119,
+      "test_f1": 0.912,
+      "test_log_loss": 0.2291,
+      "is_pareto_optimal": true
+    }
+  ],
+  "pareto_optimal_configs": [
+    "head_only",
+    "top_1_block",
+    "top_2_blocks",
+    "full_network"
+  ]
+}
