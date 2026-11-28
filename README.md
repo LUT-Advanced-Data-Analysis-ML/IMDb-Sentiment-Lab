@@ -51,28 +51,28 @@ On the 25,000-review test set, the fine-tuned Transformer produces a confusion m
 
 ## BANKING77 intent classification results
 
-On `PolyAI/banking77` (77 intent classes), all **10,003** raw training rows are eligible development queries with **0** exact train–test overlaps and **0** duplicate training rows removed, split with seed 42 into **8,005** training rows and **1,998** validation rows alongside the unchanged **3,080**-row test set[cite: 4]. Development queries have a mean length of 11.95 cleaned whitespace words (median 10.0, max 79) and class counts ranging from 35 to 187 per intent[cite: 4].
+On `PolyAI/banking77` (77 intent classes), all **10,003** raw training rows are eligible development queries with **0** exact train–test overlaps and **0** duplicate training rows removed, split with seed 42 into **8,005** training rows and **1,998** validation rows alongside the unchanged **3,080**-row test set. Development queries have a mean length of 11.95 cleaned whitespace words (median 10.0, max 79) and class counts ranging from 35 to 187 per intent.
 
-TF-IDF `(1,2)`-gram features (23,608 vocabulary terms on full development data) with L2 logistic regression select **C = 30** on validation macro F1 (`0.8849` validation macro F1, `0.8859` validation accuracy, `0.5214` validation log loss) and fit on full development data in 27.91s[cite: 4]. `distilbert-base-uncased` is fine-tuned on `cuda` (`max_length = 96`, `batch_size = 64`, `learning_rate = 3e-05`, 5 epochs, 110.64s total training time), reaching its highest validation macro F1 (`0.8286`) at **epoch 5**[cite: 3, 4].
+TF-IDF `(1,2)`-gram features (23,608 vocabulary terms on full development data) with L2 logistic regression select **C = 30** on validation macro F1 (`0.8849` validation macro F1, `0.8859` validation accuracy, `0.5214` validation log loss) and fit on full development data in 27.91s. `distilbert-base-uncased` is fine-tuned on `cuda` (`max_length = 96`, `batch_size = 64`, `learning_rate = 3e-05`, 5 epochs, 110.64s total training time), reaching its highest validation macro F1 (`0.8286`) at **epoch 5**.
 
 | Measure | Baseline test (C = 30) | Transformer test | Transformer minus baseline |
 | --- | ---: | ---: | ---: |
 | Accuracy | 0.8925 | 0.8406 | -0.0519 |
 | Macro F1 | 0.8929 | 0.8308 | -0.0621 |
 | Weighted F1 | 0.8929 | 0.8308 | -0.0621 |
-| Log loss | 0.4513 | 1.0143 | +0.5629[cite: 4]
+| Log loss | 0.4513 | 1.0143 | +0.5629
 
-Across all 77 intents (each with 40 test examples), the TF-IDF `(1,2)`-gram + L2 logistic regression baseline outperforms the fine-tuned Transformer on 52 classes, while the Transformer is higher on 22 classes and tied on 3 classes; the lowest Transformer F1 scores occur on `card_swallowed` (`0.0000` vs. baseline `0.9333`) and `virtual_card_not_working` (`0.0000` vs. baseline `0.9041`)[cite: 4].
+Across all 77 intents (each with 40 test examples), the TF-IDF `(1,2)`-gram + L2 logistic regression baseline outperforms the fine-tuned Transformer on 52 classes, while the Transformer is higher on 22 classes and tied on 3 classes; the lowest Transformer F1 scores occur on `card_swallowed` (`0.0000` vs. baseline `0.9333`) and `virtual_card_not_working` (`0.0000` vs. baseline `0.9041`).
 
 ## Layer-freezing Pareto study results
 
-`distilbert-base-uncased` (66,955,010 total weights) is evaluated on `cuda` across four layer-freezing configurations with seed 42, `max_length = 256`, `batch_size = 64`, `learning_rate = 3e-05`, and 2 epochs per configuration[cite: 2]. Across all four settings, the best validation epoch is **epoch 2**, and all four configurations lie on the Pareto frontier (`head_only`, `top_1_block`, `top_2_blocks`, and `full_network`)[cite: 2].
+`distilbert-base-uncased` (66,955,010 total weights) is evaluated on `cuda` across four layer-freezing configurations with seed 42, `max_length = 256`, `batch_size = 64`, `learning_rate = 3e-05`, and 2 epochs per configuration. Across all four settings, the best validation epoch is **epoch 2**, and all four configurations lie on the Pareto frontier (`head_only`, `top_1_block`, `top_2_blocks`, and `full_network`).
 
 | Config | Trainable weights | Trainable share | Train time (s) | Val acc | Val F1 | Val log loss | Test acc | Test F1 | Test log loss | Pareto optimal |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `head_only` | 592,130 | 0.88% | 86.47 | 0.8038 | 0.8027 | 0.4923 | 0.8059 | 0.8040 | 0.4943 | Yes |
 | `top_1_block` | 7,680,002 | 11.47% | 113.45 | 0.8934 | 0.8945 | 0.2654 | 0.8896 | 0.8909 | 0.2641 | Yes |
 | `top_2_blocks` | 14,767,874 | 22.06% | 138.37 | 0.9084 | 0.9092 | 0.2361 | 0.9014 | 0.9023 | 0.2390 | Yes |
-| `full_network` | 66,955,010 | 100.00% | 245.95 | 0.9128 | 0.9128 | 0.2220 | 0.9119 | 0.9120 | 0.2291 | Yes[cite: 2]
+| `full_network` | 66,955,010 | 100.00% | 245.95 | 0.9128 | 0.9128 | 0.2220 | 0.9119 | 0.9120 | 0.2291 | Yes
 
-Unfreezing the top Transformer blocks yields large gains over training only the classification head (`0.8059` test accuracy / `0.8040` test F1), reaching `0.8896` test accuracy (`0.8909` test F1) with `top_1_block` and `0.9014` (`0.9023` test F1) with `top_2_blocks` before `full_network` reaches `0.9119` (`0.9120` test F1) in 245.95s[cite: 2].
+Unfreezing the top Transformer blocks yields large gains over training only the classification head (`0.8059` test accuracy / `0.8040` test F1), reaching `0.8896` test accuracy (`0.8909` test F1) with `top_1_block` and `0.9014` (`0.9023` test F1) with `top_2_blocks` before `full_network` reaches `0.9119` (`0.9120` test F1) in 245.95s.
