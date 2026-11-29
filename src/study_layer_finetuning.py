@@ -5,9 +5,13 @@
 2. Deduplicate post-cleaning collisions across train/validation splits.
 3. Fine-tune a pre-trained Transformer under layer-freezing regimes:
    - `head_only`: only classification head trainable
+   - `bottom_1_block`: lowest Transformer block + head trainable
    - `top_1_block`: top Transformer block + head trainable
+   - `bottom_2_blocks`: lowest 2 Transformer blocks + head trainable
    - `top_2_blocks`: top 2 Transformer blocks + head trainable
    - `full_network`: all model weights trainable
+   Top and bottom variants train exactly the same number of weights, so they
+   show which layers matter more for the same training budget.
 4. Record exact `num_trained_weights`, training wall time, validation metrics,
    and final test classification accuracy for each regime.
 5. Identify Pareto-optimal configurations (`num_trained_weights` vs.
@@ -21,6 +25,7 @@ import time
 
 import matplotlib
 matplotlib.use("Agg")
+from matplotlib.lines import Line2D
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score, log_loss
@@ -65,9 +70,16 @@ WEIGHT_DECAY = 0.01
 WARMUP_RATIO = 0.1
 LAYER_CONFIGS = (
     "head_only",
+    "bottom_1_block",
     "top_1_block",
+    "bottom_2_blocks",
     "top_2_blocks",
     "full_network",
+)
+# Pairs that train the same number of weights in different places
+TOP_BOTTOM_PAIRS = (
+    ("top_1_block", "bottom_1_block"),
+    ("top_2_blocks", "bottom_2_blocks"),
 )
 
 
@@ -103,6 +115,14 @@ def _apply_layer_freezing(model: AutoModelForSequenceClassification, config_name
     elif config_name == "top_1_block":
         for param in blocks[-1].parameters():
             param.requires_grad = True
+    elif config_name == "bottom_1_block":
+        for param in blocks[0].parameters():
+            param.requires_grad = True
+    elif config_name == "bottom_2_blocks":
+        k = min(2, num_blocks)
+        for block in blocks[:k]:
+            for param in block.parameters():
+                param.requires_grad = True
     elif config_name == "top_2_blocks":
         k = min(2, num_blocks)
         for block in blocks[-k:]:
@@ -167,25 +187,19 @@ def _plot_pareto_frontier(records: list[dict]) -> None:
 
     fig, ax = plt.subplots(figsize=(8.0, 5.0), constrained_layout=True)
 
-    ax.scatter(
-        weights[~is_pareto],
-        accs[~is_pareto],
-        s=75,
-        color="#386CB0",
-        alpha=0.85,
-        label="Tested layer configurations",
-        zorder=3,
-    )
-    ax.scatter(
-        weights[is_pareto],
-        accs[is_pareto],
-        s=95,
-        color="#E69F00",
-        edgecolors="black",
-        linewidths=0.8,
-        label="Pareto-optimal frontier",
-        zorder=4,
-    )
+    # Color = Pareto status; marker shape = where the trained blocks are
+    for rec, w, a, p in zip(records, weights, accs, is_pareto):
+        ax.scatter(
+            w,
+            a,
+            s=95 if p else 75,
+            marker="s" if rec["config"].startswith("bottom") else "o",
+            color="#E69F00" if p else "#386CB0",
+            edgecolors="black" if p else "none",
+            linewidths=0.8,
+            alpha=0.9,
+            zorder=4 if p else 3,
+        )
 
     pareto_pts = sorted(
         [(w, a) for w, a, p in zip(weights, accs, is_pareto) if p],
@@ -196,21 +210,35 @@ def _plot_pareto_frontier(records: list[dict]) -> None:
         py = [p[1] for p in pareto_pts]
         ax.plot(px, py, linestyle="--", color="#E69F00", linewidth=1.8, zorder=2)
 
-    offsets = [
-        (0, 10),
-        (8, -12),
-        (8, 6),
-        (-15, 10),
-    ]
-    for idx, rec in enumerate(records):
-        dx, dy = offsets[idx % len(offsets)]
+    # Top/bottom pairs share an x position: put the lower point's label below
+    # it and the higher point's label above it so they do not overlap.
+    max_weights = max(r["num_trained_weights"] for r in records)
+    for rec in records:
+        same_x = [
+            r for r in records
+            if r is not rec and r["num_trained_weights"] == rec["num_trained_weights"]
+        ]
+        is_lower = any(r["test_accuracy"] > rec["test_accuracy"] for r in same_x)
+        is_rightmost = rec["num_trained_weights"] == max_weights
         ax.annotate(
             f"{rec['config']} ({rec['test_accuracy']:.3f})",
             xy=(rec["num_trained_weights"], rec["test_accuracy"]),
-            xytext=(dx, dy),
+            xytext=(-8 if is_rightmost else 8, -14 if is_lower else 7),
             textcoords="offset points",
+            ha="right" if is_rightmost else "left",
             fontsize=8.5,
         )
+
+    legend_handles = [
+        Line2D([], [], marker="o", linestyle="", markersize=9, markerfacecolor="#E69F00",
+               markeredgecolor="black", label="Pareto-optimal"),
+        Line2D([], [], marker="o", linestyle="", markersize=8, markerfacecolor="#386CB0",
+               markeredgecolor="none", label="Not Pareto-optimal"),
+        Line2D([], [], marker="o", linestyle="", markersize=8, markerfacecolor="white",
+               markeredgecolor="0.3", label="Top blocks / head / full (circle)"),
+        Line2D([], [], marker="s", linestyle="", markersize=8, markerfacecolor="white",
+               markeredgecolor="0.3", label="Bottom blocks (square)"),
+    ]
 
     ax.set_xscale("log")
     ax.set(
@@ -219,7 +247,7 @@ def _plot_pareto_frontier(records: list[dict]) -> None:
         title=f"Layer fine-tuning Pareto frontier ({MODEL_NAME})",
     )
     ax.grid(True, which="major", color="0.88", linewidth=0.7)
-    ax.legend(loc="lower right", frameon=False)
+    ax.legend(handles=legend_handles, loc="lower right", frameon=False, fontsize=8.5)
     ax.spines[["top", "right"]].set_visible(False)
 
     fig.savefig(
@@ -403,6 +431,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(records)
 
+    by_config = {r["config"]: r for r in records}
     payload = {
         "model_name": MODEL_NAME,
         "device": str(device),
@@ -413,6 +442,11 @@ def main() -> None:
         "learning_rate": LEARNING_RATE,
         "results": records,
         "pareto_optimal_configs": [r["config"] for r in records if r["is_pareto_optimal"]],
+        "top_minus_bottom_test_accuracy": {
+            f"{top}_vs_{bottom}": round(by_config[top]["test_accuracy"] - by_config[bottom]["test_accuracy"], 4)
+            for top, bottom in TOP_BOTTOM_PAIRS
+            if top in by_config and bottom in by_config
+        },
     }
     (OUTPUT_DIR / "week5_layer_finetuning.json").write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
