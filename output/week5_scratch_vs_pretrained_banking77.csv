@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,log_loss
+TF-IDF + logistic regression (baseline),0.8925,0.8929,0.4513
+Small Transformer (from scratch),0.8662,0.8662,0.5804
+"DistilBERT (pre-trained, fine-tuned)",0.8406,0.8308,1.0143

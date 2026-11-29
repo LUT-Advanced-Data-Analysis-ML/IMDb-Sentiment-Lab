@@ -13,7 +13,7 @@
       "total_weights": 66955010,
       "trainable_fraction": 0.008844,
       "best_epoch": 2,
-      "train_seconds": 86.47,
+      "train_seconds": 84.21,
       "val_accuracy": 0.8038,
       "val_f1": 0.8027,
       "val_log_loss": 0.4923,
@@ -23,12 +23,27 @@
       "is_pareto_optimal": true
     },
     {
+      "config": "bottom_1_block",
+      "num_trained_weights": 7680002,
+      "total_weights": 66955010,
+      "trainable_fraction": 0.114704,
+      "best_epoch": 2,
+      "train_seconds": 172.8,
+      "val_accuracy": 0.8876,
+      "val_f1": 0.8871,
+      "val_log_loss": 0.2748,
+      "test_accuracy": 0.8796,
+      "test_f1": 0.8792,
+      "test_log_loss": 0.2813,
+      "is_pareto_optimal": false
+    },
+    {
       "config": "top_1_block",
       "num_trained_weights": 7680002,
       "total_weights": 66955010,
       "trainable_fraction": 0.114704,
       "best_epoch": 2,
-      "train_seconds": 113.45,
+      "train_seconds": 102.64,
       "val_accuracy": 0.8934,
       "val_f1": 0.8945,
       "val_log_loss": 0.2654,
@@ -38,12 +53,27 @@
       "is_pareto_optimal": true
     },
     {
+      "config": "bottom_2_blocks",
+      "num_trained_weights": 14767874,
+      "total_weights": 66955010,
+      "trainable_fraction": 0.220564,
+      "best_epoch": 2,
+      "train_seconds": 181.51,
+      "val_accuracy": 0.8997,
+      "val_f1": 0.8996,
+      "val_log_loss": 0.2474,
+      "test_accuracy": 0.8939,
+      "test_f1": 0.8942,
+      "test_log_loss": 0.2566,
+      "is_pareto_optimal": false
+    },
+    {
       "config": "top_2_blocks",
       "num_trained_weights": 14767874,
       "total_weights": 66955010,
       "trainable_fraction": 0.220564,
       "best_epoch": 2,
-      "train_seconds": 138.37,
+      "train_seconds": 125.14,
       "val_accuracy": 0.9084,
       "val_f1": 0.9092,
       "val_log_loss": 0.2361,
@@ -58,7 +88,7 @@
       "total_weights": 66955010,
       "trainable_fraction": 1.0,
       "best_epoch": 2,
-      "train_seconds": 245.95,
+      "train_seconds": 227.37,
       "val_accuracy": 0.9128,
       "val_f1": 0.9128,
       "val_log_loss": 0.222,
@@ -73,5 +103,9 @@
     "top_1_block",
     "top_2_blocks",
     "full_network"
-  ]
+  ],
+  "top_minus_bottom_test_accuracy": {
+    "top_1_block_vs_bottom_1_block": 0.01,
+    "top_2_blocks_vs_bottom_2_blocks": 0.0075
+  }
 }

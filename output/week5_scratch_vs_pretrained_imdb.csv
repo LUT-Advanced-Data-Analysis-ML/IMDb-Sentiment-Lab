@@ -1,0 +1,4 @@
+model,accuracy,f1,roc_auc,log_loss
+TF-IDF + logistic regression (baseline),0.8808,0.8799,0.9513,0.2834
+Small Transformer (from scratch),0.8305,0.8356,0.913,0.3934
+"DistilBERT (pre-trained, fine-tuned)",0.9264,0.9269,0.9775,0.2477
