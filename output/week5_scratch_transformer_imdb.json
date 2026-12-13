@@ -1,0 +1,174 @@
+{
+  "dataset": "imdb",
+  "quick_smoke_test": false,
+  "device": "cuda",
+  "seed": 42,
+  "tokenizer": "distilbert-base-uncased (vocabulary only; no pre-trained weights)",
+  "architecture": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "ff_dim": 256,
+    "dropout": 0.1
+  },
+  "num_trainable_weights": 4221442,
+  "training_config": {
+    "max_length": 384,
+    "batch_size": 64,
+    "epochs": 8,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1
+  },
+  "rows": {
+    "train": 19824,
+    "val": 4955,
+    "test": 25000
+  },
+  "training_wall_seconds": 79.14,
+  "selection_metric": "validation f1",
+  "best_validation_epoch": {
+    "epoch": 7,
+    "train_loss": 0.3162,
+    "val_accuracy": 0.849,
+    "val_precision": 0.8321,
+    "val_recall": 0.8763,
+    "val_f1": 0.8536,
+    "val_roc_auc": 0.9247,
+    "val_log_loss": 0.3636,
+    "epoch_seconds": 9.62
+  },
+  "validation_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6477,
+      "val_accuracy": 0.7504,
+      "val_precision": 0.7455,
+      "val_recall": 0.7638,
+      "val_f1": 0.7545,
+      "val_roc_auc": 0.8234,
+      "val_log_loss": 0.52,
+      "epoch_seconds": 10.24
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.4974,
+      "val_accuracy": 0.7956,
+      "val_precision": 0.7703,
+      "val_recall": 0.8449,
+      "val_f1": 0.8059,
+      "val_roc_auc": 0.8798,
+      "val_log_loss": 0.4406,
+      "epoch_seconds": 9.94
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4192,
+      "val_accuracy": 0.8291,
+      "val_precision": 0.8167,
+      "val_recall": 0.8505,
+      "val_f1": 0.8333,
+      "val_roc_auc": 0.9068,
+      "val_log_loss": 0.3926,
+      "epoch_seconds": 9.56
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3753,
+      "val_accuracy": 0.8331,
+      "val_precision": 0.8048,
+      "val_recall": 0.8815,
+      "val_f1": 0.8414,
+      "val_roc_auc": 0.9149,
+      "val_log_loss": 0.3822,
+      "epoch_seconds": 9.77
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.348,
+      "val_accuracy": 0.841,
+      "val_precision": 0.8522,
+      "val_recall": 0.8268,
+      "val_f1": 0.8393,
+      "val_roc_auc": 0.92,
+      "val_log_loss": 0.3649,
+      "epoch_seconds": 9.81
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3277,
+      "val_accuracy": 0.8446,
+      "val_precision": 0.8571,
+      "val_recall": 0.8288,
+      "val_f1": 0.8427,
+      "val_roc_auc": 0.9228,
+      "val_log_loss": 0.3674,
+      "epoch_seconds": 10.14
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3162,
+      "val_accuracy": 0.849,
+      "val_precision": 0.8321,
+      "val_recall": 0.8763,
+      "val_f1": 0.8536,
+      "val_roc_auc": 0.9247,
+      "val_log_loss": 0.3636,
+      "epoch_seconds": 9.62
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3068,
+      "val_accuracy": 0.849,
+      "val_precision": 0.8439,
+      "val_recall": 0.8582,
+      "val_f1": 0.851,
+      "val_roc_auc": 0.9251,
+      "val_log_loss": 0.3618,
+      "epoch_seconds": 9.95
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.83048,
+    "precision": 0.8110692771084337,
+    "recall": 0.86168,
+    "f1": 0.8356089992242048,
+    "roc_auc": 0.9130147584,
+    "log_loss": 0.393446696582024
+  },
+  "comparison_test_metrics": [
+    {
+      "model": "TF-IDF + logistic regression (baseline)",
+      "metrics": {
+        "accuracy": 0.88084,
+        "precision": 0.8867495328621334,
+        "recall": 0.8732,
+        "f1": 0.8799226087307026,
+        "roc_auc": 0.9513432576,
+        "log_loss": 0.283363182794063
+      }
+    },
+    {
+      "model": "Small Transformer (from scratch)",
+      "metrics": {
+        "accuracy": 0.83048,
+        "precision": 0.8110692771084337,
+        "recall": 0.86168,
+        "f1": 0.8356089992242048,
+        "roc_auc": 0.9130147584,
+        "log_loss": 0.393446696582024
+      }
+    },
+    {
+      "model": "DistilBERT (pre-trained, fine-tuned)",
+      "metrics": {
+        "accuracy": 0.92636,
+        "precision": 0.9203407208770408,
+        "recall": 0.93352,
+        "f1": 0.9268835140394773,
+        "roc_auc": 0.9775372896000001,
+        "log_loss": 0.2476968817687071
+      }
+    }
+  ]
+}

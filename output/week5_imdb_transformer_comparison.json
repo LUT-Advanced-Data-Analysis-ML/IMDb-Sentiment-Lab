@@ -1,0 +1,105 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "device": "cuda",
+  "seed": 42,
+  "max_length": 384,
+  "batch_size": 32,
+  "epochs": 3,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "cleaned_deduplication_stats": {
+    "train_cleaned_duplicates_removed": 1,
+    "val_cleaned_duplicates_or_train_overlaps_removed": 1,
+    "final_cleaned_train_rows": 19824,
+    "final_cleaned_val_rows": 4955
+  },
+  "test_rows_matching_cleaned_dev": 0,
+  "training_wall_seconds": 609.18,
+  "best_checkpoint_dir": "/content/IMDb-Sentiment-Lab/IMDb-Sentiment-Lab-main/output/transformer_best_ckpt",
+  "best_validation_epoch": {
+    "epoch": 3,
+    "train_loss": 0.10249917308970552,
+    "val_accuracy": 0.9287588294651867,
+    "val_f1": 0.9289881311607322,
+    "val_roc_auc": 0.9786294896245834,
+    "val_log_loss": 0.23650783934515096,
+    "epoch_seconds": 194.9
+  },
+  "validation_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.32890595092804226,
+      "val_accuracy": 0.9194752774974773,
+      "val_f1": 0.918521543802328,
+      "val_roc_auc": 0.9755004745942977,
+      "val_log_loss": 0.20302924465437222,
+      "epoch_seconds": 182.64
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1657705228111261,
+      "val_accuracy": 0.9251261352169525,
+      "val_f1": 0.9243628950050968,
+      "val_roc_auc": 0.9786588157397822,
+      "val_log_loss": 0.20768504267121277,
+      "epoch_seconds": 195.06
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.10249917308970552,
+      "val_accuracy": 0.9287588294651867,
+      "val_f1": 0.9289881311607322,
+      "val_roc_auc": 0.9786294896245834,
+      "val_log_loss": 0.23650783934515096,
+      "epoch_seconds": 194.9
+    }
+  ],
+  "transformer_test_metrics": {
+    "accuracy": 0.92636,
+    "precision": 0.9203407208770408,
+    "recall": 0.93352,
+    "f1": 0.9268835140394773,
+    "roc_auc": 0.9775372896000001,
+    "log_loss": 0.2476968817687071
+  },
+  "transformer_test_confusion_matrix": [
+    [
+      11490,
+      1010
+    ],
+    [
+      831,
+      11669
+    ]
+  ],
+  "baseline_comparison": {
+    "source": "output/final_test_results.json",
+    "model": "TF-IDF unigrams + L2 logistic regression",
+    "test_metrics": {
+      "accuracy": 0.88084,
+      "precision": 0.8867495328621334,
+      "recall": 0.8732,
+      "f1": 0.8799226087307026,
+      "roc_auc": 0.9513432576,
+      "log_loss": 0.283363182794063
+    },
+    "confusion_matrix": [
+      [
+        11106,
+        1394
+      ],
+      [
+        1585,
+        10915
+      ]
+    ]
+  },
+  "transformer_minus_baseline_test_delta": {
+    "accuracy": 0.0455,
+    "precision": 0.0336,
+    "recall": 0.0603,
+    "f1": 0.047,
+    "roc_auc": 0.0262,
+    "log_loss": -0.0357
+  }
+}

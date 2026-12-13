@@ -221,3 +221,6 @@ __marimo__/
 
 # .DS_Store
 .DS_Store
+# Model checkpoints from the Phase 2 scripts (large files)
+output/*_ckpt/
+*.safetensors
